@@ -46,75 +46,75 @@ For convenience, I moved this list over from https://app.assembla.com/spaces/fak
 |EVCT | ui16 |  2  | K_FUNC_R      | Event Trace Buffer. Returns a 2 byte value. The first byte is the number of events that have been put into the trace buffer since the last time this key was read and the second is the index into the buffer for the next event to be written.  If they are not the same, then the trace buffer has been overwritten and more then 16 events have occured since the last time it was read |
 |EVMD | ui32 |  4  | K_FUNC_W      | Event Mode. Used for debug to determine if we should reset SMC or jump into flasher on a detected SMC health check. If key is written to a value of 0x87126534, then we will jump into the flasher on any SMC health check. |
 |EVRD | ch8* |     | K_FUNC_R      |  Event Trace Buffer Read. 32 byte read from event trace buffer. Issue key read 4 times to read entire event trace buffer |
+|F0Ac | fpe2 |  2  | K_VAR_ATOM_RW | Fan0 Actual RPM, DIAG_LOG |
+|F0ID | {fds |     | K_CONST       | Fan0 Description |
+|F0Mn | fpe2 |  2  | K_VAR_ATOM_RW | Fan0 Minimum RPM |
+|F0Mt | ui16 |  2  | K_VAR_ATOM_RW | Fan0 Max calculated target RPM |
+|F0Mx | fpe2 |  2  | K_VAR_ATOM_RW | Fan0 Maximum RPM |
+|F0Sf | fpe2 |  2  | K_VAR_ATOM_RW | Fan0 Safe RPM |
+|F0Tg | fpe2 |  2  | K_VAR_ATOM_RW |  Modify this in conjunction with Fan force bit [0] to set fan speed.  |
+|F1Ac | fpe2 |  2  | K_VAR_ATOM_RW | Fan1 Actual RPM |
+|F1ID | {fds |     | K_CONST       | Fan1 Description |
+|F1Mn | fpe2 |  2  | K_VAR_ATOM_RW | Fan1 Minimum RPM |
+|F1Mt | ui16 |  2  | K_VAR_ATOM_RW | Fan1 Max calculated target RPM |
+|F1Mx | fpe2 |  2  | K_VAR_ATOM_RW | Fan1 Maximum RPM |
+|F1Sf | fpe2 |  2  | K_VAR_ATOM_RW | Fan1 Safe RPM |
+|F1Tg | fpe2 |  2  | K_VAR_ATOM_RW |  Modify this in conjunction with Fan force bit [1] to set fan speed.  |
+|F2Ac | fpe2 |  2  | K_VAR_ATOM_RW | Fan2 Actual RPM |
+|F2ID | {fds|      | K_CONST       | Fan2 Description |
+|F2Mn | fpe2 |  2  | K_VAR_ATOM_RW | Fan2 Minimum RPM |
+|F2Mt | ui16 |  2  | K_VAR_ATOM_RW | Fan2 Max calculated target RPM |
+|F2Mx | fpe2 |  2  | K_VAR_ATOM_RW | Fan2 Maximum RPM |
+|F2Sf | fpe2 |  2  | K_VAR_ATOM_RW | Fan2 Safe RPM |
+|F2Tg | fpe2 |  2  | K_VAR_ATOM_RW |  Modify this in conjunction with Fan force bit [2] to set fan speed.  |
+|FNum | ui8  |  1  | K_CONST       | Number of supported fans. |
+|FPhz | si16 |  2  | KPRIV_VAR_ATOM_RW |  Programmable Fan Phase offset affects all fans.  Signed value has legal values between 0 and 360.  Default is 360 (no change). |
+|FS!  | ui16 |  2  | K_VAR_ATOM_RW |  Fan force bits. FS![15:0] Setting bit to 1 allows for external control over fan speed target and prevents thermal manager from actively overidding value set via key access. |
+|GCID | ui32 |  4  | K_VAR_ATOM_RW |  Graphics Card Identification.  Communicates the graphics card's Device ID (DID) and Vendor ID (VID) to the SMC so that the SMC can communicate with that graphics card's thermal sensor(s).  The 32-bit value that is written to this key contains the graphics card's DID in its most-significant 16 bits, and the VID occupies the least-significant 16-bits. |
+|GPU! | ui8  |  1  | K_VAR_ATOM_RW |  MXM GPU Force bits[7:0]: GPU![0] = GTHR force override bit. |
+|GTHR | ui8  |  1  | K_VAR_ATOM_RW |  MXM_GPU_AC_BATT_L. Drive SMC output with written value.  Needs to be written in conjunction with GPU![0].  |
+|HBWK | flag |  1  | K_VAR_RW      | Allows a one-time lid-open event to "wake" the system from S5. |
+|HDBS | ui8  |  1  | K_VAR_ATOM_R  | Hang Detect. A/B switch value |
+|HDST | ui16 |  2  | K_VAR_ATOM_R  | Hang Detect. Current System State Machine value |
+|HDSW | ui32 |  4  | K_VAR_ATOM_R  | Hang Detect. {Sleep[15:0]|Wake[15:0]} Count. |
+|IC0C | fp79 |  2  | K_VAR_ATOM_RW | CPU 0 core current. |
+|ID0R | fp5b |  2  | K_VAR_ATOM_RW | DC In S0 rail current. |
+|ID5R | fp4c |  2  | K_VAR_ATOM_RW | DC In S5 rail current. |
+|IG0R | fp4c |  2  | K_VAR_ATOM_RW | GPU 0 rail current. |
+|IG0r | ui16 |  2  | K_VAR_ATOM_RW | GPU 0 rail current. Raw ADC input value. |
+|LAcN | ui8  |  1  | KPRIV_FUNC_W  | Queue up ACPI Notify byte |
+|LAtN | ui16 |  2  | KPRIV_FUNC_W  | Queue up Proprietary ATTN_IF Notify byte |
+|LCCN | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Acpi Notifies |
+|LCCQ | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Acpi Queries |
+|LCKA | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Key Accesses |
+|LCSA | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Smb Accesses |
+|LCTN | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Attn Notifies |
+|LCTQ | ui8  |  1  | K_VAR_R       | LPC Debug counter data: Num of Attn Queries |
+|LDSP | flag |  1  | K_VAR_W       | When OS X sleeps due to a lid-closed event, it writes a 1 in this key. |
+|LS!  | ui8  |  1  | K_VAR_RW      |  Each "1" bit in gui8LmsForced indicates that a certain writable SIL variable has been overridden (i.e., forced) by the host OS or host diagnostics, and that variable should not be written by the SMC again until the applicable bit is cleared in gui8LmsForced.  Currently, this is just a place-holder.  All bits are reserved and should be cleared to 0. |
+|LSCF | {lsc |     | K_VAR_ATOM_RW | LmsConfig structure provides overall system-specific config info for the SIL. |
+|LSDD | {lsd |     | K_VAR_ATOM_RW | LmsDwell structures provide dwell fade-down configuration |
+|LSDU | {lsd |     | K_VAR_ATOM_RW | LmsDwell structures provide dwell fade-up configuration |
+|LSFD | {lsf |     | K_VAR_ATOM_RW | LmsFlare structures provide flare config for non-breathing fade-down |
+|LSFU | {lsf |     | K_VAR_ATOM_RW | LmsFlare structures provide flare config for non-breathing fade-up |
+|LSLB | {pwm |     | K_VAR_ATOM_RW | SIL's PWM "Full On" value (usually 0xFFFF, used for power switch override) |
+|LSLF | {pwm |     | K_VAR_ATOM_RW | SIL's PWM "Off" value (usually 0) |
+|LSLN | {pwm |     | K_VAR_ATOM_RW | SIL's PWM "On" value (varies per system) |
+|LSOF | flag |  1  | K_VAR_R       | Reads TRUE (1) if the SIL is Off |
+|LSOO | flag |  1  | K_FUNC_W      |  ui8LmsSetOnOff is a function called by the OS to set the SIL to either on (max brightness, flag=1) or off (flag = 0). |
+|LSPV | {pwm |     | K_VAR_R       | SIL's Current PWM value |
+|LSRB | flag |  1  | K_FUNC_W      |  ui8LmsRevertToSSMBehavior is a function called by the OS to revert the SIL's behavior to the most recent behavior requested by the SMC's system state machine. |
+|LSSB | {lso |     | K_FUNC_W      |  ui8LmsSetBehavior is a function called by the OS to override the SIL's behavior.  The calling parameters must conform to the LmsOverrideBehavior struct. |
+|LSSE | flag |  1  | K_VAR_RW      |  gfLmsMaxBrightScalingEnabled lets diagnotics enable and disable the SIL's per-unit max brightness scaling.  This flag will normally be 1 (i.e, TRUE), which enables per-unit scaling.  Set this flag to 0 (FALSE) to disable per-unit scaling.  |
+|LSSS | {lso |     | K_FUNC_W      |  ui8LmsSetSSMBehavior is a function called by the OS to override the SIL's behavior while pretending to be the SMC's System State Machine (host software should normally use LSSB instead of this special-purpose key).  The calling parameters must conform to the LmsOverrideBehavior struct. |
+|LSSV | ui16 |  2  | K_VAR_RW      |  gui16LmsMaxBrightScale holds the SIL's per-unit max brightness scale value.  A value of 0xFFFF indicates that no scaling will be done for this particular unit.  
+|LSUP | ui8  |  1  | K_FUNC_W      |  ui8LmsUpdateBehaviorParams is a function called by the SIL tuning application to force an update of the SIL's behavior parameters at the user's implicit request (i.e., after the user updates underlying data that affects the behavior params). 
+|MACA | ui32 |  4  | K_VAR_ATOM_RW | Memory Address Cycle Address. Sets the address for subsequent MACR calls |
+|MACM | flag |  1  | K_VAR_ATOM_RW | Memory Address Cycle Mode. Sets the addressing mode for MACR calls. Defaults to auto-incrementing |
+|MACR | ch8* |     | K_FUNC_R     |  Memory Address Cycle Read. Reads 32 bytes from SMC @ address pointed to by MACA. Restricted to EPM address range. If MACM==1 then MACA will be incremented by 32 bytes at the completion of the read. |
 
 <!---
 
-|F0Ac | fpe2 |   2 | K_VAR_ATOM_RW | Fan0 Actual RPM, DIAG_LOG |
-|F0ID | {fds|     |K_CONST | Fan0 Description |
-|F0Mn | fpe2 | 2 | K_VAR_ATOM_RW | Fan0 Minimum RPM |
-|F0Mt | ui16 | 2 | K_VAR_ATOM_RW | Fan0 Max calculated target RPM |
-|F0Mx | fpe2 | 2 | K_VAR_ATOM_RW | Fan0 Maximum RPM |
-|F0Sf | fpe2 | 2 | K_VAR_ATOM_RW | Fan0 Safe RPM |
-|F0Tg | fpe2 | 2 | K_VAR_ATOM_RW|  Modify this in conjunction with Fan force bit [0] to set fan speed.  
-|F1Ac | fpe2 | 2 | K_VAR_ATOM_RW | Fan1 Actual RPM |
-|F1ID | {fds|     |K_CONST | Fan1 Description |
-|F1Mn | fpe2 | 2 | K_VAR_ATOM_RW | Fan1 Minimum RPM |
-|F1Mt | ui16 | 2 | K_VAR_ATOM_RW | Fan1 Max calculated target RPM |
-|F1Mx | fpe2 | 2 | K_VAR_ATOM_RW | Fan1 Maximum RPM |
-|F1Sf | fpe2 | 2 | K_VAR_ATOM_RW | Fan1 Safe RPM |
-|F1Tg | fpe2 | 2 | K_VAR_ATOM_RW|  Modify this in conjunction with Fan force bit [1] to set fan speed.  
-|F2Ac | fpe2 | 2 | K_VAR_ATOM_RW | Fan2 Actual RPM |
-|F2ID | {fds|     |K_CONST | Fan2 Description |
-|F2Mn | fpe2 | 2 | K_VAR_ATOM_RW | Fan2 Minimum RPM |
-|F2Mt | ui16 | 2 | K_VAR_ATOM_RW | Fan2 Max calculated target RPM |
-|F2Mx | fpe2 | 2 | K_VAR_ATOM_RW | Fan2 Maximum RPM |
-|F2Sf | fpe2 | 2 | K_VAR_ATOM_RW | Fan2 Safe RPM |
-|F2Tg | fpe2 | 2 | K_VAR_ATOM_RW|  Modify this in conjunction with Fan force bit [2] to set fan speed.  
-|FNum | ui8 | 1 | K_CONST | Number of supported fans. |
-|FPhz | si16 | 2 | KPRIV_VAR_ATOM_RW|  Programmable Fan Phase offset affects all fans.  Signed value has legal values between 0 and 360.  Default is 360 (no change). 
-|FS! | ui16 | 2 | K_VAR_ATOM_RW|  Fan force bits. FS![15:0] Setting bit to 1 allows for external control over fan speed target and prevents thermal manager from actively overidding value set via key access. 
-|GCID | ui32 | 4 | K_VAR_ATOM_RW|  Graphics Card Identification.  Communicates the graphics card's Device ID (DID) and Vendor ID (VID) to the SMC so that the SMC can communicate with that graphics card's thermal sensor(s).  The 32-bit value that is written to this key contains the graphics card's DID in its most-significant 16 bits, and the VID occupies the least-significant 16-bits. 
-|GPU! | ui8 | 1 | K_VAR_ATOM_RW|  MXM GPU Force bits[7:0]: GPU![0] = GTHR force override bit. 
-|GTHR | ui8 | 1 | K_VAR_ATOM_RW|  MXM_GPU_AC_BATT_L. Drive SMC output with written value.  Needs to be written in conjunction with GPU![0].  
-|HBWK | flag | 1 | K_VAR_RW | Allows a one-time lid-open event to "wake" the system from S5. |
-|HDBS | ui8 | 1 | K_VAR_ATOM_R | Hang Detect. A/B switch value |
-|HDST | ui16 | 2 | K_VAR_ATOM_R | Hang Detect. Current System State Machine value |
-|HDSW | ui32 | 4 | K_VAR_ATOM_R | Hang Detect. {Sleep[15:0]|Wake[15:0]} Count. |
-|IC0C | fp79 | 2 | K_VAR_ATOM_RW | CPU 0 core current. |
-|ID0R | fp5b | 2 | K_VAR_ATOM_RW | DC In S0 rail current. |
-|ID5R | fp4c | 2 | K_VAR_ATOM_RW | DC In S5 rail current. |
-|IG0R | fp4c | 2 | K_VAR_ATOM_RW | GPU 0 rail current. |
-|IG0r | ui16 | 2 | K_VAR_ATOM_RW | GPU 0 rail current. Raw ADC input value. |
-|LAcN | ui8 | 1 | KPRIV_FUNC_W | Queue up ACPI Notify byte |
-|LAtN | ui16 | 2 | KPRIV_FUNC_W | Queue up Proprietary ATTN_IF Notify byte |
-|LCCN | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Acpi Notifies |
-|LCCQ | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Acpi Queries |
-|LCKA | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Key Accesses |
-|LCSA | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Smb Accesses |
-|LCTN | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Attn Notifies |
-|LCTQ | ui8 | 1 | K_VAR_R | LPC Debug counter data: Num of Attn Queries |
-|LDSP | flag | 1 | K_VAR_W | When OS X sleeps due to a lid-closed event, it writes a 1 in this key. |
-|LS! | ui8 | 1 | K_VAR_RW|  Each "1" bit in gui8LmsForced indicates that a certain writable SIL variable has been overridden (i.e., forced) by the host OS or host diagnostics, and that variable should not be written by the SMC again until the applicable bit is cleared in gui8LmsForced.  Currently, this is just a place-holder.  All bits are reserved and should be cleared to 0. 
-|LSCF | {lsc|     |K_VAR_ATOM_RW | LmsConfig structure provides overall system-specific config info for the SIL. |
-|LSDD | {lsd|     |K_VAR_ATOM_RW | LmsDwell structures provide dwell fade-down configuration |
-|LSDU | {lsd|     |K_VAR_ATOM_RW | LmsDwell structures provide dwell fade-up configuration |
-|LSFD | {lsf|     |K_VAR_ATOM_RW | LmsFlare structures provide flare config for non-breathing fade-down |
-|LSFU | {lsf|     |K_VAR_ATOM_RW | LmsFlare structures provide flare config for non-breathing fade-up |
-|LSLB | {pwm|     |K_VAR_ATOM_RW | SIL's PWM "Full On" value (usually 0xFFFF, used for power switch override) |
-|LSLF | {pwm|     |K_VAR_ATOM_RW | SIL's PWM "Off" value (usually 0) |
-|LSLN | {pwm|     |K_VAR_ATOM_RW | SIL's PWM "On" value (varies per system) |
-|LSOF | flag | 1 | K_VAR_R | Reads TRUE (1) if the SIL is Off |
-|LSOO | flag | 1 | K_FUNC_W|  ui8LmsSetOnOff is a function called by the OS to set the SIL to either on (max brightness, flag=1) or off (flag = 0). 
-|LSPV | {pwm|     |K_VAR_R | SIL's Current PWM value |
-|LSRB | flag | 1 | K_FUNC_W|  ui8LmsRevertToSSMBehavior is a function called by the OS to revert the SIL's behavior to the most recent behavior requested by the SMC's system state machine. 
-|LSSB | {lso|     |K_FUNC_W|  ui8LmsSetBehavior is a function called by the OS to override the SIL's behavior.  The calling parameters must conform to the LmsOverrideBehavior struct. 
-|LSSE | flag | 1 | K_VAR_RW|  gfLmsMaxBrightScalingEnabled lets diagnotics enable and disable the SIL's per-unit max brightness scaling.  This flag will normally be 1 (i.e, TRUE), which enables per-unit scaling.  Set this flag to 0 (FALSE) to disable per-unit scaling.  
-|LSSS | {lso|     |K_FUNC_W|  ui8LmsSetSSMBehavior is a function called by the OS to override the SIL's behavior while pretending to be the SMC's System State Machine (host software should normally use LSSB instead of this special-purpose key).  The calling parameters must conform to the LmsOverrideBehavior struct. 
-|LSSV | ui16 | 2 | K_VAR_RW|  gui16LmsMaxBrightScale holds the SIL's per-unit max brightness scale value.  A value of 0xFFFF indicates that no scaling will be done for this particular unit.  
-|LSUP | ui8 | 1 | K_FUNC_W|  ui8LmsUpdateBehaviorParams is a function called by the SIL tuning application to force an update of the SIL's behavior parameters at the user's implicit request (i.e., after the user updates underlying data that affects the behavior params). 
-|MACA | ui32 | 4 | K_VAR_ATOM_RW | Memory Address Cycle Address. Sets the address for subsequent MACR calls |
-|MACM | flag | 1 | K_VAR_ATOM_RW | Memory Address Cycle Mode. Sets the addressing mode for MACR calls. Defaults to auto-incrementing |
-|MACR | ch8*|     |K_FUNC_R|  Memory Address Cycle Read. Reads 32 bytes from SMC @ address pointed to by MACA. Restricted to EPM address range. If MACM==1 then MACA will be incremented by 32 bytes at the completion of the read. 
 |MOCF | ui16 | 2 | K_VAR_ATOM_RW | MOtion sensor (SMS) Configuration register |
 |MOCN | ui16 | 2 | K_VAR_ATOM_RW | MOtion sensor (SMS) Control register - enables accelerometer and threshold testing |
 |MSAL | ui8 | 1 | KWPRIV_FUNC_RW|  Allows control of the thermal routine's behavior for debug and testing purposes.<ul><li>7 - Unused<li>6 - Plimits enabled.  0 => thermal routine will not send plimits, but all other thermal code is still active.  1 => routine sends plimits normally, assuming routine is active.<li> 5 - Unused  <li>4 - Unused  <li>3 - Thermal Subsystem Operating Normally, read-only.  If this bit is 1,    the SMC's thermal subsystem is operating normally.  If it is 0, then    the thermal code is disabled, fans are set to max RPM, and plimits    are all set to max.  On systems that require a throttle selector    table in the UV EPM block, this bit will be set to 0 if the throttle    selector table is invalid or is missing.<li>2 - Valid current/power calibration coefficients in UV EPM block,    read-only.<li>1 - Prochot Enable<li>0 - Thermtrip Enable </ul>
