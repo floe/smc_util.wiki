@@ -111,62 +111,64 @@ For convenience, I moved this list over from https://app.assembla.com/spaces/fak
 |LSUP | ui8  |  1  | K_FUNC_W      |  ui8LmsUpdateBehaviorParams is a function called by the SIL tuning application to force an update of the SIL's behavior parameters at the user's implicit request (i.e., after the user updates underlying data that affects the behavior params). 
 |MACA | ui32 |  4  | K_VAR_ATOM_RW | Memory Address Cycle Address. Sets the address for subsequent MACR calls |
 |MACM | flag |  1  | K_VAR_ATOM_RW | Memory Address Cycle Mode. Sets the addressing mode for MACR calls. Defaults to auto-incrementing |
-|MACR | ch8* |     | K_FUNC_R     |  Memory Address Cycle Read. Reads 32 bytes from SMC @ address pointed to by MACA. Restricted to EPM address range. If MACM==1 then MACA will be incremented by 32 bytes at the completion of the read. |
+|MACR | ch8* |     | K_FUNC_R      |  Memory Address Cycle Read. Reads 32 bytes from SMC @ address pointed to by MACA. Restricted to EPM address range. If MACM==1 then MACA will be incremented by 32 bytes at the completion of the read. |
+|MOCF | ui16 |  2  | K_VAR_ATOM_RW | MOtion sensor (SMS) Configuration register |
+|MOCN | ui16 |  2  | K_VAR_ATOM_RW | MOtion sensor (SMS) Control register - enables accelerometer and threshold testing |
+|MSAL | ui8 |  1  | KWPRIV_FUNC_RW |  Allows control of the thermal routine's behavior for debug and testing purposes.<ul><li>7 - Unused<li>6 - Plimits enabled.  0 => thermal routine will not send plimits, but all other thermal code is still active.  1 => routine sends plimits normally, assuming routine is active.<li> 5 - Unused  <li>4 - Unused  <li>3 - Thermal Subsystem Operating Normally, read-only.  If this bit is 1,    the SMC's thermal subsystem is operating normally.  If it is 0, then    the thermal code is disabled, fans are set to max RPM, and plimits    are all set to max.  On systems that require a throttle selector    table in the UV EPM block, this bit will be set to 0 if the throttle    selector table is invalid or is missing.<li>2 - Valid current/power calibration coefficients in UV EPM block,    read-only.<li>1 - Prochot Enable<li>0 - Thermtrip Enable </ul> |
+|MSAc | fp88 |  2  | K_VAR_ATOM_R  | Returns the average CPU PLIMIT sent by the SMC, DIAG_LOG |
+|MSAg | fp88 |  2  | K_VAR_ATOM_R  | Returns the average GPU PLIMIT sent by the SMC, DIAG_LOG |
+|MSAm | fp88 |  2  | K_VAR_ATOM_R  | Returns the average MEM PLIMIT sent by the SMC, DIAG_LOG |
+|MSC0 | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSC1 | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSC2 | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSC3 | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCP | ui16 |  2  | K_VAR_ATOM_RW | Total number of sub samples to calibrate with |
+|MSCR | ui16 |  2  | K_VAR_ATOM_RW | Total number of sub samples to calibrate with |
+|MSCS | ui8  |  1  | K_FUNC_W      | Calibration Start key - Writing a value of 0x11 to this key will begin |
+|MSCT | ui8  |  1  | K_VAR_ATOM_RW | Total number of samples to calibrate with |
+|MSCa | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCb | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCc | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCd | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCl | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCm | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCn | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSCo | ui16 |  2  | K_VAR_ATOM_RW | Calibration key |
+|MSDI | flag |  1  | K_VAR_R       | Indicates whether an optical disk has been inserted in the optical disk drive (1) or the drive is empty (0). |
+|MSDW | flag |  1  | K_FUNC_W      | ui8SSMDisplayWakeSleep is a function called by the OS to notify the SMC that the display is now awake (i.e., on) or asleep (i.e. off), so that the SMC can set the correct behavior for the Status Indicator Light.  |
+|MSHA | fp79 |  2  | K_VAR_ATOM_R  | Average HDD activity (range 0 to 1) in U7.9 format. |
+|MSLD | ui8  |  1  | K_VAR_R       | Returns the current Lid Switch state |
+|MSPA | fp6a |  2  | K_VAR_ATOM_R  | Average count of prochot assertions between 0 and 1 in 6.10 format, DIAG_LOG. |
+|MSPC | ui8  |  1  | K_FUNC_RW     | reads and writes the number of available "Power states" for the CPU. |
+|MSPS | {msp |     | K_VAR_R       | Returns the current (enumerated) system power state exported by the SMC's System State Machine. |
+|MSSD | si8  |  1  | K_FUNC_RW     | Stores the last known Shut-down cause. |
+|MSSF | ui32 |  4  | K_FUNC_RW     | Bad fan flag bits. A bit-vector in which each bit position represents a corresponding fan status. The bit-vector is write-one-to-clear for each fan/bit position |
+|MSSP | si8  |  1  | K_VAR_RW      | Stores the last known Sleep Request cause. See MSSD for list of causes. |
+|MSSS | {mss |     | K_VAR_R       | Returns the current (enumerated) state of the SMC's System State Machine |
+|MSTC | ui16 |  2  | K_VAR_ATOM_RW | - ScratchPad register that outputs via Tlog so that a script running on the SUT can add to the log what test case was running. |
+|MSTM | ui8  |  1  | K_FUNC_R      | Returns whether power balancing is enabled or not. |
+|MSTc | ui8  |  1  | K_VAR_ATOM_R  | Returns the last CPU PLIMIT sent by the SMC |
+|MSTg | ui8  |  1  | K_VAR_ATOM_R  | Returns the last GPU PLIMIT sent by the SMC |
+|MSTm | ui8  |  1  | K_VAR_ATOM_R  | Returns the last MEM PLIMIT sent by the SMC |
+|MSWR | ui8  |  1  | K_FUNC_W      |  ui8SSMStartWarmReset is a function called by the OS to notify that SMC that a warm reset is beginning. |
+|NATJ | ui8  |  1  | K_VAR_RW      |  Ninja Action Timer Job.  This job is performed when the Ninja Action Timer counts down to zero.  Job can be any of:<ul><li> 0 = Do Nothing<li> 1 = Force Shutdown to S5<li> 2 = Force Restart<li> 3 = Force Startup<li> 4 = reserved </ul> |
+|NATi | ui16 |  2  | K_VAR_ATOM_RW |  Ninja Action Timer.  This timer can be set to the number of seconds before a job (defined in NATJ) is performed.  Value is in seconds and counts down to zero.  Setting to zero cancels any previously set timer. |
+|NTOK | ui8  |  1  | K_FUNC_W      | Key for OS X to write to turn on Proprietary Host Notifies. |
+|ONMI | ui8  |  1  | K_VAR_ATOM_RW | NMI flag (For OS NMI) |
+|PC0C | fp88 |  2  | K_VAR_ATOM_RW | CPU 0 core power |
+|PC0c | ui16 |  2  | K_VAR_ATOM_RW | CPU 0 core power. Raw ADC input value. |
+|PD0R | fp88 |  2  | K_VAR_ATOM_RW | DC-In MLB S0 rail power |
+|PD5R | fp88 |  2  | K_VAR_ATOM_RW | DC-In MLB S5 rail power |
+|PDMR | fp88 |  2  | K_VAR_ATOM_RW | DC-In MLB Total (S0+S5) power |
+|PDTR | fpa6 |  2  | K_VAR_ATOM_RW | DC-In System Total (S0+S5+LCD+HDD) power |
+|PG0R | fp88 |  2  | K_VAR_ATOM_RW | GPU0 rail power |
+|PZ0E | fp88 |  2  | K_VAR_ATOM_RW | Zone0 average target power (PC0C+PG0R) |
+|PZ0G | fp88 |  2  | K_VAR_ATOM_RW | Zone0 average power (PC0C+PG0R) |
+
 
 <!---
 
-|MOCF | ui16 | 2 | K_VAR_ATOM_RW | MOtion sensor (SMS) Configuration register |
-|MOCN | ui16 | 2 | K_VAR_ATOM_RW | MOtion sensor (SMS) Control register - enables accelerometer and threshold testing |
-|MSAL | ui8 | 1 | KWPRIV_FUNC_RW|  Allows control of the thermal routine's behavior for debug and testing purposes.<ul><li>7 - Unused<li>6 - Plimits enabled.  0 => thermal routine will not send plimits, but all other thermal code is still active.  1 => routine sends plimits normally, assuming routine is active.<li> 5 - Unused  <li>4 - Unused  <li>3 - Thermal Subsystem Operating Normally, read-only.  If this bit is 1,    the SMC's thermal subsystem is operating normally.  If it is 0, then    the thermal code is disabled, fans are set to max RPM, and plimits    are all set to max.  On systems that require a throttle selector    table in the UV EPM block, this bit will be set to 0 if the throttle    selector table is invalid or is missing.<li>2 - Valid current/power calibration coefficients in UV EPM block,    read-only.<li>1 - Prochot Enable<li>0 - Thermtrip Enable </ul>
-|MSAc | fp88 | 2 | K_VAR_ATOM_R | Returns the average CPU PLIMIT sent by the SMC, DIAG_LOG |
-|MSAg | fp88 | 2 | K_VAR_ATOM_R | Returns the average GPU PLIMIT sent by the SMC, DIAG_LOG |
-|MSAm | fp88 | 2 | K_VAR_ATOM_R | Returns the average MEM PLIMIT sent by the SMC, DIAG_LOG |
-|MSC0 | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSC1 | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSC2 | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSC3 | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCP | ui16 | 2 | K_VAR_ATOM_RW | Total number of sub samples to calibrate with |
-|MSCR | ui16 | 2 | K_VAR_ATOM_RW | Total number of sub samples to calibrate with |
-|MSCS | ui8 | 1 | K_FUNC_W | Calibration Start key - Writing a value of 0x11 to this key will begin |
-|MSCT | ui8 | 1 | K_VAR_ATOM_RW | Total number of samples to calibrate with |
-|MSCa | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCb | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCc | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCd | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCl | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCm | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCn | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSCo | ui16 | 2 | K_VAR_ATOM_RW | Calibration key |
-|MSDI | flag | 1 | K_VAR_R|  Indicates whether an optical disk has been inserted in the optical disk drive (1) or the drive is empty (0).  
-|MSDW | flag | 1 | K_FUNC_W|  ui8SSMDisplayWakeSleep is a function called by the OS to notify the SMC that the display is now awake (i.e., on) or asleep (i.e. off), so that the SMC can set the correct behavior for the Status Indicator Light.  
-|MSHA | fp79 | 2 | K_VAR_ATOM_R | Average HDD activity (range 0 to 1) in U7.9 format. |
-|MSLD | ui8 | 1 | K_VAR_R | Returns the current Lid Switch state |
-|MSPA | fp6a | 2 | K_VAR_ATOM_R | Average count of prochot assertions between 0 and 1 in 6.10 format, DIAG_LOG. |
-|MSPC | ui8 | 1 | K_FUNC_RW | reads and writes the number of available "Power states" for the CPU. |
-|MSPS | {msp|     |K_VAR_R|  Returns the current (enumerated) system power state exported by the SMC's System State Machine.  
-|MSSD | si8 | 1 | K_FUNC_RW|  Stores the last known Shut-down cause.
-|MSSF | ui32 | 4 | K_FUNC_RW|  Bad fan flag bits. A bit-vector in which each bit position represents a corresponding fan status. The bit-vector is write-one-to-clear for each fan/bit position 
-|MSSP | si8 | 1 | K_VAR_RW | Stores the last known Sleep Request cause. See MSSD for list of causes. |
-|MSSS | {mss|     |K_VAR_R | Returns the current (enumerated) state of the SMC's System State Machine |
-|MSTC | ui16 | 2 | K_VAR_ATOM_RW | - ScratchPad register that outputs via Tlog so that a script running on the SUT can add to the log what test case was running. |
-|MSTM | ui8 | 1 | K_FUNC_R | Returns whether power balancing is enabled or not. |
-|MSTc | ui8 | 1 | K_VAR_ATOM_R | Returns the last CPU PLIMIT sent by the SMC |
-|MSTg | ui8 | 1 | K_VAR_ATOM_R | Returns the last GPU PLIMIT sent by the SMC |
-|MSTm | ui8 | 1 | K_VAR_ATOM_R | Returns the last MEM PLIMIT sent by the SMC |
-|MSWR | ui8 | 1 | K_FUNC_W|  ui8SSMStartWarmReset is a function called by the OS to notify that SMC that a warm reset is beginning. 
-|NATJ | ui8 | 1 | K_VAR_RW|  Ninja Action Timer Job.  This job is performed when the Ninja Action Timer counts down to zero.  Job can be any of:<ul><li> 0 = Do Nothing<li> 1 = Force Shutdown to S5<li> 2 = Force Restart<li> 3 = Force Startup<li> 4 = reserved </ul>
-|NATi | ui16 | 2 | K_VAR_ATOM_RW|  Ninja Action Timer.  This timer can be set to the number of seconds before a job (defined in NATJ) is performed.  Value is in seconds and counts down to zero.  Setting to zero cancels any previously set timer. 
-|NTOK | ui8 | 1 | K_FUNC_W | Key for OS X to write to turn on Proprietary Host Notifies. |
-|ONMI | ui8 | 1 | K_VAR_ATOM_RW | NMI flag (For OS NMI) |
-|PC0C | fp88 | 2 | K_VAR_ATOM_RW | CPU 0 core power |
-|PC0c | ui16 | 2 | K_VAR_ATOM_RW | CPU 0 core power. Raw ADC input value. |
-|PD0R | fp88 | 2 | K_VAR_ATOM_RW | DC-In MLB S0 rail power |
-|PD5R | fp88 | 2 | K_VAR_ATOM_RW | DC-In MLB S5 rail power |
-|PDMR | fp88 | 2 | K_VAR_ATOM_RW | DC-In MLB Total (S0+S5) power |
-|PDTR | fpa6 | 2 | K_VAR_ATOM_RW | DC-In System Total (S0+S5+LCD+HDD) power |
-|PG0R | fp88 | 2 | K_VAR_ATOM_RW | GPU0 rail power |
-|PZ0E | fp88 | 2 | K_VAR_ATOM_RW | Zone0 average target power (PC0C+PG0R) |
-|PZ0G | fp88 | 2 | K_VAR_ATOM_RW | Zone0 average power (PC0C+PG0R) |
+
 |RBr | ch8*|     |K_DESC_STR | Source branch |
 |REV | {rev|     |K_CONST | Source revision |
 |RMde | char | 1 | K_CONST | Mode. What code is currently being executed. 'B'=base flasher, 'U'=update flasher or 'A'=app code |
