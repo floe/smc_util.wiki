@@ -164,40 +164,31 @@ For convenience, I moved this list over from https://app.assembla.com/spaces/fak
 |PG0R | fp88 |  2  | K_VAR_ATOM_RW | GPU0 rail power |
 |PZ0E | fp88 |  2  | K_VAR_ATOM_RW | Zone0 average target power (PC0C+PG0R) |
 |PZ0G | fp88 |  2  | K_VAR_ATOM_RW | Zone0 average power (PC0C+PG0R) |
-
+|RBr  | ch8* |     | K_DESC_STR    | Source branch |
+|REV  | {rev |     | K_CONST       | Source revision |
+|RMde | char |  1  | K_CONST       | Mode. What code is currently being executed. 'B'=base flasher, 'U'=update flasher or 'A'=app code |
+|RPlt | ch8* |     | K_CONST       | Platform String |
+|RSvn | ui32 |  4  | K_CONST       | SVN database revision |
+|RVBF | {rev |     | K_FUNC_R      | Base flasher revision |
+|RVUF | {rev |     | K_FUNC_R      | Update flasher revision |
+|SAS! | ui32 |  4  | KWPRIV_VAR_ATOM_RW |  ADC sensor force bits [31:0]. Setting bit(s) will prevent periodic ADC conversion cycle from overwriting sensor data for selected channels. |
+|SBF  | ui16 |  2  | K_VAR_ATOM_R  |  Bad sensor flags.  One per PID, defined as follows:<ul><li> PID  Bit   Hex     Dec<li> ---  ---  ------   ---<li> CPU   0   0x0001     1<li> GPU   1   0x0002     2<li> HDD   2   0x0004     4<li> ODD   3   0x0008     8<li> PS    4   0x0010    16<li> LCD   5   0x0020    32 </ul> |
+|SBFC | ui16 |  2  | K_VAR_ATOM_RW |  When a bit has been set by the SMC in SBF key and is then subsequently reset by writing this key, it will cause the appropriate data elements for the PID to be reset and the pid will resume normal behaviour if it's sensors are working properly again.  Note that it may take a few minutes for the fans associated with that PID loop to return to normal speed due to PID loop tuning. |
+|SBFE | flag |  1  | K_VAR_ATOM_RW |  The state of this flag determines whether vTmBadSensorCheck will display sensor error codes instead of actual temperatures when it detects unstable temperatures or temperatures that are below the allowed minimum.  Defaults to TRUE (displays error codes). |
+|SCIA | ui16 |  2  | K_FUNC_RW     | Lpc Base Address for SCIF, default is 0x3F8 |
+|SCIL | ui8  |  1  | K_FUNC_RW     | Set this to 1 to enable SCIF to be LPC slave for EFI debug |
+|SCTg | sp78 |  2  | K_VAR_ATOM_RW | CPU Thermal Target Temp |
+|SDPE | ui8  |  1  | K_VAR_ATOM_RW | Mode bit to enable polling of developmental build sensors. Default state will vary depending on build. |
+|SDRd | ui16 |  2  | K_FUNC_W      |  Delayed sensor read. Writing a value in ms will cause the SMC to start a timer which when expires will cause the SMC to set force bits for polled sensors. This effectively allows a follow on query to sample the state of the sensors at the desired time. Value in ms. |
+|SGHT | ui8  |  1  | K_VAR_ATOM_R  | Sensor Graphics HoT. 1 = GPU Overtemp. |
+|SGTT | sp78 |  2  | K_VAR_ATOM_RW |  GPU Heatsink Throttle Threshold Temperature.  If the GPU's heatsink temperature exceeds this temperature, the SMC will assert the GPU's throttle to slow and cool the GPU.  |
+|SGTg | sp78 |  2  | K_VAR_ATOM_RW | GPU Thermal Target Temp |
+|SHTg | sp78 |  2  | K_VAR_ATOM_RW | HDD Thermal Target Temp |
 
 <!---
 
 
-|RBr | ch8*|     |K_DESC_STR | Source branch |
-|REV | {rev|     |K_CONST | Source revision |
-|RMde | char | 1 | K_CONST | Mode. What code is currently being executed. 'B'=base flasher, 'U'=update flasher or 'A'=app code |
-|RPlt | ch8*|     |K_CONST | Platform String |
-|RSvn | ui32 | 4 | K_CONST | SVN database revision |
-|RVBF | {rev|     |K_FUNC_R | Base flasher revision |
-|RVUF | {rev|     |K_FUNC_R | Update flasher revision |
-|SAS! | ui32 | 4 | KWPRIV_VAR_ATOM_RW|  ADC sensor force bits [31:0]. Setting bit(s) will prevent periodic ADC conversion cycle from overwriting sensor data for selected channels. 
-|SBF | ui16 | 2 | K_VAR_ATOM_R|  Bad sensor flags.  One per PID, defined as follows:
- PID  Bit   Hex     Dec
- ---  ---  ------   ---
- CPU   0   0x0001     1
- GPU   1   0x0002     2
- HDD   2   0x0004     4
- ODD   3   0x0008     8
- PS    4   0x0010    16
- LCD   5   0x0020    32 
-|SBFC | ui16 | 2 | K_VAR_ATOM_RW|  When a bit has been set by the SMC in SBF key and is then subsequently reset by writing this key, it will cause the appropriate data elements for the PID to be reset and the pid will resume normal behaviour if it's sensors are working properly again.  Note that it may take a few minutes for the fans associated with that PID loop to return to normal speed due to PID loop tuning. 
-|SBFE | flag | 1 | K_VAR_ATOM_RW|  The state of this flag determines whether vTmBadSensorCheck will display sensor error codes instead of actual temperatures when it detects unstable temperatures or temperatures that are below the allowed minimum.  Defaults to TRUE (displays error codes).
-|SCIA | ui16 | 2 | K_FUNC_RW | Lpc Base Address for SCIF, default is 0x3F8 |
-|SCIL | ui8 | 1 | K_FUNC_RW | Set this to 1 to enable SCIF to be LPC slave for EFI debug |
-|SCTg | sp78 | 2 | K_VAR_ATOM_RW | CPU Thermal Target Temp |
-|SDPE | ui8 | 1 | K_VAR_ATOM_RW | Mode bit to enable polling of developmental build sensors. Default state will vary depending on build. |
-|SDRd | ui16 | 2 | K_FUNC_W|  Delayed sensor read. Writing a value in ms will cause the SMC to start a timer which when expires will cause the SMC to set force bits for polled sensors. This effectively allows a follow on query to sample the state of the sensors at the desired time. Value in ms. 
-|SGHT | ui8 | 1 | K_VAR_ATOM_R | Sensor Graphics HoT. 1 = GPU Overtemp. |
-|SGTT | sp78 | 2 | K_VAR_ATOM_RW|  GPU Heatsink Throttle Threshold Temperature.  If the GPU's heatsink temperature exceeds this temperature, the SMC will assert the GPU's throttle to slow and cool the GPU.  
-|SGTg | sp78 | 2 | K_VAR_ATOM_RW | GPU Thermal Target Temp |
-|SHTg | sp78 | 2 | K_VAR_ATOM_RW | HDD Thermal Target Temp |
-|SIS! | ui16 | 2 | KWPRIV_VAR_ATOM_RW|  I2C sensor force bits. Setting bit(s) will prevent periodic I2C polling cycle overwriting sensor data. This key is intended for expert use only.
+|SIS! | ui16 |  2  | KWPRIV_VAR_ATOM_RW|  I2C sensor force bits. Setting bit(s) will prevent periodic I2C polling cycle overwriting sensor data. This key is intended for expert use only.
 Bit mappings for M72/M78/K2/K3 are as follows:
  
  Bit   Hex      Dec    Key   Description
